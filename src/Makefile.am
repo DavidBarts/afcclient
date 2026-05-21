@@ -9,7 +9,8 @@ AM_CFLAGS = \
 	$(LFS_CFLAGS)
 
 AM_LDFLAGS = \
-	$(libplist_LIBS)
+	$(libplist_LIBS) \
+	$(libimobiledevice_LIBS)
 
 bin_PROGRAMS = \
 	afcclient
@@ -21,4 +22,4 @@ if HAVE_READLINE
   afcclient_CFLAGS += $(readline_CFLAGS)
   afcclient_LDFLAGS += $(readline_LIBS)
 endif
-afcclient_LDADD = $(top_builddir)/src/libimobiledevice-1.0.la $(limd_glue_LIBS)
+afcclient_LDADD = $(limd_glue_LIBS)
